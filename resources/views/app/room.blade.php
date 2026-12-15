@@ -17,7 +17,7 @@
 
 @section('content')
 <div data-live-refresh>
-    @include('partials.header', ['title' => 'Monitoring Ruangan', 'caption' => 'Live · diperbarui otomatis', 'alert' => $alert])
+    @include('partials.header', ['title' => 'Pantau Ruangan', 'caption' => 'Langsung · diperbarui otomatis', 'alert' => $alert])
 
     <form method="POST" action="{{ route('app.room.select') }}" class="room-selector card">
         @csrf
@@ -47,7 +47,7 @@
                     </svg>
                     <div class="chart-axis"><span>{{ $card['axis'][0] }}</span><span>{{ $card['axis'][1] }}</span><span>{{ $card['axis'][2] }}</span></div>
                 @else
-                    <p class="chart-empty">Belum cukup data dalam 6 jam terakhir.</p>
+                    <p class="chart-empty">Belum cukup data dalam 6 jam terakhir. Grafik muncul setelah sensor mengirim beberapa data.</p>
                 @endif
             </article>
         @endforeach
@@ -67,7 +67,7 @@
             @endforeach
         </div>
     @else
-        <div class="card empty-state"><p>Belum ada data sensor untuk ruangan ini.</p></div>
+        <div class="card empty-state"><p>Belum ada data sensor untuk ruangan ini. Data muncul setelah perangkat atau simulator mengirim suhu.</p></div>
     @endif
 </div>
 @endsection

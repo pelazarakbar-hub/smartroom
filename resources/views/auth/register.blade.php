@@ -1,6 +1,6 @@
 @extends('layouts.smartroom-guest')
 
-@section('title', 'Daftar')
+@section('title', 'Buat akun')
 
 @section('content')
 <div class="login-screen">
@@ -28,14 +28,14 @@
         </label>
 
         <label>
-            Password
-            <input type="password" name="password" placeholder="Minimal 8 karakter" autocomplete="new-password"
+            Kata sandi
+            <input type="password" name="password" autocomplete="new-password"
                    aria-describedby="password-guidance" @error('password') aria-invalid="true" @enderror>
-            <span class="field-hint" id="password-guidance">Gunakan minimal 8 karakter.</span>
+            <span class="field-hint" id="password-guidance">Minimal 8 karakter.</span>
             @error('password') <span class="field-error">{{ $message }}</span> @enderror
         </label>
 
-        <button class="login-button" type="submit">Daftar akun</button>
+        <button class="login-button" type="submit">Buat akun</button>
     </form>
 
     <a class="register-link" href="{{ route('login') }}">Sudah punya akun? <strong>Masuk</strong></a>

@@ -23,7 +23,7 @@
       }
       return response.json().catch(function () { return {}; }).then(function (data) {
         if (!response.ok) {
-          var error = new Error(data.message || 'Permintaan gagal. Coba lagi.');
+          var error = new Error(data.message || 'Perintah belum terkirim. Coba lagi.');
           error.data = data;
           throw error;
         }
@@ -143,7 +143,7 @@
     var name = button.getAttribute('data-name') || 'Perangkat';
     button.setAttribute('aria-label', name + ': ' + (on ? 'aktif' : 'nonaktif'));
     var label = button.parentNode.querySelector('small');
-    if (label) { label.textContent = on ? 'ON' : 'OFF'; }
+    if (label) { label.textContent = on ? 'Nyala' : 'Mati'; }
   }
 
   function updateActiveCount() {

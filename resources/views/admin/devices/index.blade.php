@@ -29,7 +29,7 @@
                             <td>{{ $device->id }}</td>
                             <td><strong>{{ $device->name }}</strong><small>{{ $device->typeLabel() }}</small></td>
                             <td>{{ $device->room?->name }}</td>
-                            <td><span class="badge {{ $device->is_on ? 'success' : '' }}">{{ $device->is_on ? 'ON' : 'OFF' }}</span></td>
+                            <td><span class="badge {{ $device->is_on ? 'success' : '' }}">{{ $device->is_on ? 'Nyala' : 'Mati' }}</span></td>
                             <td>
                                 @php $state = $device->connectionState(); @endphp
                                 <span class="badge {{ ['live' => 'success', 'simulated' => 'info', 'offline' => 'error'][$state] }}">{{ ['live' => 'Online', 'simulated' => 'Simulasi', 'offline' => 'Offline'][$state] }}</span>

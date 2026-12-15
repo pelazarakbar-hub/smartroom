@@ -13,7 +13,12 @@
     <article class="insight-banner insight-banner-top card">
         <div class="insight-icon"><x-icon name="spark" /></div>
         <div>
-            <span class="label"><x-icon name="info" :size="14" /> AI Insight · {{ $reading ? $reading->recorded_at->diffForHumans() : 'Belum ada data' }}</span>
+            <span class="label">@php
+                    // Data lebih dari 1 jam tidak lagi disebut analisis terkini.
+                    $insightOld = $reading && $reading->recorded_at->lt(now()->subHour());
+                    $insightAgo = $reading ? str_replace(' yang lalu', ' lalu', $reading->recorded_at->diffForHumans()) : 'Belum ada data';
+                @endphp
+                <x-icon name="info" :size="14" /> {{ $insightOld ? 'Insight terakhir' : 'AI Insight' }} · {{ $insightAgo }}</span>
             <h3>{{ $banner['title'] }}</h3>
             <p>{{ $banner['description'] }}</p>
             @if ($fan)
@@ -32,13 +37,13 @@
             <span class="status-marker {{ $fresh ? '' : 'off' }}"><x-icon :name="$fresh ? 'check' : 'warning'" :size="14" /></span>
             <div>
                 <p>Status sistem</p>
-                <h2>{{ $fresh ? 'Semua sensor aktif' : 'Sensor tidak mengirim data' }}</h2>
+                <h2>{{ $fresh ? 'Semua sensor aktif' : 'Sensor belum mengirim data. Periksa daya dan Wi-Fi.' }}</h2>
             </div>
         </div>
-        <div class="room-pill {{ $fresh ? '' : 'off' }}">{{ $fresh ? 'Live' : 'Offline' }}</div>
+        <div class="room-pill {{ $fresh ? '' : 'off' }}">{{ $fresh ? 'Langsung' : 'Offline' }}</div>
     </section>
 
-    <div class="section-heading"><h2>Sensor Real-Time</h2></div>
+    <div class="section-heading"><h2>Sensor Langsung</h2></div>
     <div class="sensor-grid">
         @foreach ($sensors as $sensor)
             <article class="sensor-card card">

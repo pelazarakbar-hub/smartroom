@@ -9,23 +9,27 @@ namespace App\Support;
 class Comfort
 {
     /**
-     * Rentang nyaman: suhu 22-28 °C, kelembapan 40-70 %, kualitas udara <= 50, cahaya 250-600 lx.
+     * Rentang nyaman: suhu dan kelembapan dari config/smartroom.php, kualitas udara <= 50, cahaya 250-600 lx.
      * Sensor yang tidak ada (null) tidak ikut dinilai, jadi tidak mengurangi skor.
      */
     public static function score(float $temperature, ?int $humidity = null, ?int $airQuality = null, ?int $light = null): int
     {
         $penalty = 0.0;
+        $tMin = Thresholds::get('suhu_min');
+        $tMax = Thresholds::get('suhu_max');
+        $hMin = Thresholds::get('lembap_min');
+        $hMax = Thresholds::get('lembap_max');
 
-        if ($temperature > 28) {
-            $penalty += min(45, ($temperature - 28) * 10);
-        } elseif ($temperature < 22) {
-            $penalty += min(25, (22 - $temperature) * 5);
+        if ($temperature > $tMax) {
+            $penalty += min(45, ($temperature - $tMax) * 10);
+        } elseif ($temperature < $tMin) {
+            $penalty += min(25, ($tMin - $temperature) * 5);
         }
 
-        if ($humidity !== null && $humidity < 40) {
-            $penalty += min(20, (40 - $humidity) * 0.8);
-        } elseif ($humidity !== null && $humidity > 70) {
-            $penalty += min(20, ($humidity - 70) * 0.8);
+        if ($humidity !== null && $humidity < $hMin) {
+            $penalty += min(20, ($hMin - $humidity) * 0.8);
+        } elseif ($humidity !== null && $humidity > $hMax) {
+            $penalty += min(20, ($humidity - $hMax) * 0.8);
         }
 
         if ($airQuality !== null && $airQuality > 50) {

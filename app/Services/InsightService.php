@@ -9,6 +9,7 @@ use App\Models\SensorReading;
 use App\Models\User;
 use App\Support\Comfort;
 use App\Support\Status;
+use App\Support\Thresholds;
 use Illuminate\Support\Collection;
 
 /**
@@ -103,7 +104,7 @@ class InsightService
 
         return $room->devices()->get()->filter(fn (Device $device) => $device->is_on
             && $device->isOnline()
-            && ($device->type === 'lamp' || ($device->type === 'fan' && $latest->temperature <= 28)));
+            && ($device->type === 'lamp' || ($device->type === 'fan' && $latest->temperature <= Thresholds::get('suhu_max'))));
     }
 
     // ------------------------------------------------------------ ringkasan
@@ -162,15 +163,17 @@ class InsightService
     private function fanInsight(Room $room, SensorReading $latest, Collection $recent, ?string $direction): array
     {
         $average = round($recent->avg('temperature'), 1);
-        $hot = $recent->count() >= 3 && $average > 30;
-        $rising = ! $hot && $direction === 'naik' && $latest->temperature > 27.5;
+        $max = Thresholds::get('suhu_max');
+        $maxText = Thresholds::text('suhu_max');
+        $hot = $recent->count() >= 3 && $average > $max;
+        $rising = ! $hot && $direction === 'naik' && $latest->temperature > $max - 0.5;
         $applied = $room->auto_fan_above !== null;
         $occupied = $latest->occupants > 0;
         $limit = $applied ? rtrim(rtrim(number_format($room->auto_fan_above, 1), '0'), '.') : null;
 
         if ($hot) {
             $title = 'Gunakan kipas saat suhu tinggi';
-            $description = "Suhu rata-rata 2 jam terakhir {$average}°C, di atas batas nyaman 30°C.";
+            $description = "Suhu rata-rata 2 jam terakhir {$average}°C, di atas batas nyaman {$maxText}°C.";
             $reason = 'Suhu tinggi berlangsung cukup lama'
                 .($direction === 'naik' ? ', masih terus naik' : '')
                 .($occupied ? ' dan ruangan sedang terisi.' : '.');
@@ -178,7 +181,7 @@ class InsightService
         } elseif ($rising) {
             $title = 'Suhu mulai naik';
             $description = "Suhu sekarang {$latest->temperature}°C dan lebih tinggi dibanding 30 menit lalu.";
-            $reason = 'Jika dibiarkan, suhu bisa melewati batas nyaman 30°C. Kipas otomatis membantu menahannya.';
+            $reason = 'Jika dibiarkan, suhu bisa melewati batas nyaman {$maxText}°C. Kipas otomatis membantu menahannya.';
             $severity = $applied ? 'low' : 'medium';
         } else {
             $title = 'Suhu ruangan terkendali';
@@ -227,16 +230,19 @@ class InsightService
     {
         $humidity = $latest->humidity;
 
-        if ($humidity === null || ($humidity >= 40 && $humidity <= 70)) {
+        $hMin = Thresholds::get('lembap_min');
+        $hMax = Thresholds::get('lembap_max');
+
+        if ($humidity === null || ($humidity >= $hMin && $humidity <= $hMax)) {
             return null;
         }
 
-        $dry = $humidity < 40;
+        $dry = $humidity < $hMin;
 
         return $this->item([
             'key' => 'humidity',
             'title' => $dry ? 'Udara cenderung kering' : 'Kelembapan tinggi',
-            'description' => "Kelembapan {$humidity}%, ".($dry ? 'di bawah' : 'di atas').' rentang nyaman 40–70%.',
+            'description' => "Kelembapan {$humidity}%, ".($dry ? 'di bawah' : 'di atas')." rentang nyaman {$hMin}–{$hMax}%.",
             'reason' => $dry
                 ? 'Udara kering bisa membuat mata dan tenggorokan tidak nyaman. Pertimbangkan pelembap udara atau menaruh wadah air.'
                 : 'Kelembapan tinggi membuat ruangan terasa pengap. Buka ventilasi atau gunakan kipas agar udara bergerak.',
@@ -272,7 +278,7 @@ class InsightService
         $lampOn = $room->devices->where('type', 'lamp')->contains('is_on', true);
 
         if ($latest->light > 500 && $lampOn) {
-            $title = 'Kurangi penggunaan lampu';
+            $title = 'Redupkan atau matikan sebagian lampu';
             $description = "Cahaya ruangan {$latest->light} lx, sudah cukup terang.";
             $severity = 'low';
         } elseif ($latest->light < 250) {
@@ -295,8 +301,8 @@ class InsightService
                 'key' => 'sensor',
                 'title' => 'Periksa sensor ruangan',
                 'description' => $latest
-                    ? 'Tidak mengirim data sejak '.$latest->recorded_at->diffForHumans(null, true).' lalu.'
-                    : 'Sensor belum pernah mengirim data.',
+                    ? 'Sensor terakhir mengirim data '.$latest->recorded_at->diffForHumans(null, true).' lalu. Periksa daya dan Wi-Fi sensor.'
+                    : 'Sensor belum pernah mengirim data. Periksa daya dan Wi-Fi sensor, atau jalankan simulator.',
                 'severity' => 'high',
                 'chip' => ['tone' => 'error', 'icon' => 'warning', 'label' => 'Offline'],
             ]);
@@ -305,7 +311,7 @@ class InsightService
         return $this->item([
             'key' => 'sensor',
             'title' => 'Semua sensor aktif',
-            'description' => 'Data terakhir diterima '.$latest->recorded_at->diffForHumans().'.',
+            'description' => 'Data terakhir diterima '.str_replace(' yang lalu', ' lalu', $latest->recorded_at->diffForHumans()).'.',
             'severity' => 'ok',
             'chip' => ['tone' => 'success', 'icon' => 'check', 'label' => 'Online'],
         ]);
@@ -329,7 +335,7 @@ class InsightService
 
         $item['chip'] ??= match ($item['severity']) {
             'high' => ['tone' => 'error', 'icon' => 'warning', 'label' => 'Penting'],
-            'medium' => ['tone' => 'warning', 'icon' => 'warning', 'label' => 'Perlu perhatian'],
+            'medium' => ['tone' => 'warning', 'icon' => 'warning', 'label' => 'Sedang'],
             'low' => ['tone' => 'info', 'icon' => 'info', 'label' => 'Saran'],
             default => ['tone' => 'success', 'icon' => 'check', 'label' => 'Baik'],
         };

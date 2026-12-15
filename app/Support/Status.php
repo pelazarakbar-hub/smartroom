@@ -10,11 +10,14 @@ class Status
 {
     public static function temperature(float $celsius): array
     {
-        if ($celsius > 30) {
-            return ['label' => 'Tinggi', 'tone' => 'error', 'icon' => 'warning'];
+        $max = Thresholds::get('suhu_max');
+
+        if ($celsius > $max) {
+            // Lebih dari 2 °C di atas batas: tanda bahaya (merah), selebihnya peringatan.
+            return ['label' => 'Terlalu panas', 'tone' => $celsius > $max + 2 ? 'error' : 'warning', 'icon' => 'warning'];
         }
-        if ($celsius > 28) {
-            return ['label' => 'Perlu perhatian', 'tone' => 'warning', 'icon' => 'warning'];
+        if ($celsius < Thresholds::get('suhu_min')) {
+            return ['label' => 'Terlalu dingin', 'tone' => 'warning', 'icon' => 'warning'];
         }
 
         return ['label' => 'Normal', 'tone' => 'success', 'icon' => 'check'];
@@ -22,8 +25,11 @@ class Status
 
     public static function humidity(int $percent): array
     {
-        if ($percent < 40 || $percent > 70) {
-            return ['label' => 'Perlu perhatian', 'tone' => 'warning', 'icon' => 'warning'];
+        if ($percent > Thresholds::get('lembap_max')) {
+            return ['label' => 'Terlalu lembap', 'tone' => 'warning', 'icon' => 'warning'];
+        }
+        if ($percent < Thresholds::get('lembap_min')) {
+            return ['label' => 'Terlalu kering', 'tone' => 'warning', 'icon' => 'warning'];
         }
 
         return ['label' => 'Normal', 'tone' => 'success', 'icon' => 'check'];

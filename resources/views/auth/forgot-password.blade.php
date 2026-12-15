@@ -1,13 +1,13 @@
 @extends('layouts.smartroom-guest')
 
-@section('title', 'Lupa password')
+@section('title', 'Lupa kata sandi')
 
 @section('content')
 <div class="login-screen">
     <div class="login-brand">
         <a href="{{ url('/') }}" aria-label="Kembali ke halaman depan SmartRoom"><img class="login-logo" src="{{ asset('img/logo.png') }}" alt="SmartRoom — Ruang Cerdas, Hidup Lebih Nyaman" width="900" height="233"></a>
-        <h1 class="sr-only">Lupa password</h1>
-        <span>Masukkan email akunmu. Kami kirim tautan untuk membuat password baru.</span>
+        <h1 class="sr-only">Lupa kata sandi</h1>
+        <span>Masukkan email akun Anda. Kami kirim tautan untuk membuat kata sandi baru.</span>
     </div>
 
     <form class="login-form" method="POST" action="{{ route('password.email') }}" novalidate data-submit-busy>
@@ -27,6 +27,6 @@
         <button class="login-button" type="submit">Kirim tautan reset</button>
     </form>
 
-    <a class="register-link" href="{{ route('login') }}">Ingat password? <strong>Kembali masuk</strong></a>
+    <a class="register-link" href="{{ route('login') }}">Ingat kata sandi? <strong>Kembali masuk</strong></a>
 </div>
 @endsection

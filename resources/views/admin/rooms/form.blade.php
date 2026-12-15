@@ -27,6 +27,7 @@
         <label for="auto_fan_above">Nyalakan kipas otomatis di atas suhu (°C)</label>
         <input id="auto_fan_above" type="number" name="auto_fan_above" step="0.5" min="20" max="45"
                value="{{ old('auto_fan_above', $room->auto_fan_above) }}" placeholder="Kosongkan untuk menonaktifkan">
+        <span class="field-hint">Disarankan {{ \App\Support\Thresholds::text('suhu_kipas_nyala') }}°C, sama dengan batas atas suhu nyaman ({{ \App\Support\Thresholds::text('suhu_min') }}–{{ \App\Support\Thresholds::text('suhu_max') }}°C).</span>
         @error('auto_fan_above') <span class="field-error">{{ $message }}</span> @enderror
         <span class="field-hint">Aturan ini juga diaktifkan pengguna lewat tombol “Terapkan Saran” di AI Insight.</span>
     </div>
@@ -41,7 +42,7 @@
     <div class="field">
         <label>Pengguna yang boleh mengakses</label>
         @if ($users->isEmpty())
-            <p class="muted">Belum ada pengguna.</p>
+            <p class="muted">Belum ada pengguna. Pengguna muncul di sini setelah mereka membuat akun.</p>
         @else
             <div class="check-list">
                 @foreach ($users as $item)

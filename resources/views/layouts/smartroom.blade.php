@@ -26,7 +26,7 @@
     <aside class="sidebar" aria-label="Menu utama">
         <div class="sidebar-brand">
             <img class="sidebar-logo" src="{{ asset('img/logo.png') }}" alt="SmartRoom" width="900" height="233">
-            <span>{{ auth()->user()->isAdmin() ? 'Panel Admin' : 'Smart Home Control' }}</span>
+            <span>{{ auth()->user()->isAdmin() ? 'Panel Admin' : 'SmartRoom' }}</span>
         </div>
         <nav>
             @foreach ($nav as $item)
@@ -52,8 +52,8 @@
                 @php
                     // Kunci status bawaan Breeze diterjemahkan; teks lain ditampilkan apa adanya.
                     $statusText = [
-                        'profile-updated' => 'Perubahan akun berhasil disimpan.',
-                        'password-updated' => 'Password berhasil diganti.',
+                        'profile-updated' => 'Perubahan tersimpan.',
+                        'password-updated' => 'Kata sandi berhasil diganti.',
                     ][session('status')] ?? session('status');
                 @endphp
                 <p class="flash" role="status"><x-icon name="check" :size="16" /> {{ $statusText }}</p>

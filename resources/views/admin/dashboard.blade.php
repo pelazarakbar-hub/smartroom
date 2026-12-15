@@ -57,7 +57,7 @@
 
     <div class="section-heading"><h2>Aktivitas Terbaru</h2></div>
     @if ($logs->isEmpty())
-        <div class="card empty-state"><p>Belum ada aktivitas perangkat.</p></div>
+        <div class="card empty-state"><p>Belum ada aktivitas perangkat. Riwayat muncul setelah pengguna menyalakan atau mematikan perangkat.</p></div>
     @else
         <div class="activity-list card">
             @foreach ($logs as $log)

@@ -45,10 +45,10 @@
 
     if (state.fan) {
       box.className = 'insight good';
-      text.textContent = 'Suhu turun ke 27.6°C, sudah nyaman. Kipas bisa dimatikan kalau kamu keluar ruangan.';
+      text.textContent = 'Suhu turun ke 27.6°C, sudah nyaman. Kipas bisa dimatikan kalau Anda keluar ruangan.';
     } else {
       box.className = 'insight warn';
-      text.textContent = 'Suhu 31.0°C, di atas batas nyaman 30°C. Nyalakan kipas.';
+      text.textContent = 'Suhu 31.0°C, di atas batas nyaman 28°C. Nyalakan kipas.';
     }
   }
 

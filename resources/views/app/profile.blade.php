@@ -80,7 +80,7 @@
     </a>
     <a class="setting-row clickable" href="{{ route('profile.edit') }}">
         <div class="setting-icon"><x-icon name="user" /></div>
-        <div class="setting-copy"><strong>Akun &amp; keamanan</strong><span>Ubah email, password, atau hapus akun</span></div>
+        <div class="setting-copy"><strong>Akun &amp; keamanan</strong><span>Ubah email, kata sandi, atau hapus akun</span></div>
         <x-icon name="chevron" :size="18" />
     </a>
 </div>

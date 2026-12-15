@@ -29,7 +29,7 @@
     <div class="section-heading"><h2>Perangkat Saya</h2></div>
 
     @if ($devices->isEmpty())
-        <div class="card empty-state"><p>Belum ada perangkat di ruangan ini. Admin dapat menambahkannya.</p></div>
+        <div class="card empty-state"><p>Belum ada perangkat di ruangan ini. Hubungi admin untuk menambahkannya.</p></div>
     @else
         <div class="device-list card">
             @foreach ($devices as $device)
@@ -54,7 +54,7 @@
                             @endif
                         </div>
                         <div class="device-switch">
-                            <small>{{ $device->is_on ? 'ON' : 'OFF' }}</small>
+                            <small>{{ $device->is_on ? 'Nyala' : 'Mati' }}</small>
                             <button type="button" role="switch"
                                     class="toggle {{ $device->is_on ? 'is-on' : '' }}"
                                     aria-checked="{{ $device->is_on ? 'true' : 'false' }}"

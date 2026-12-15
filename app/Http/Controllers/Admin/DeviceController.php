@@ -52,7 +52,7 @@ class DeviceController extends Controller
     {
         $device->turn(! $device->is_on, $request->user());
 
-        return back()->with('status', $device->name.' '.($device->is_on ? 'dinyalakan.' : 'dimatikan.'));
+        return back()->with('status', $device->name.' '.($device->is_on ? 'berhasil dinyalakan.' : 'berhasil dimatikan.'));
     }
 
     public function destroy(Device $device): RedirectResponse

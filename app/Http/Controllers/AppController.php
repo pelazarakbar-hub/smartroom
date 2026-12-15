@@ -8,6 +8,7 @@ use App\Models\InsightFeedback;
 use App\Models\SensorReading;
 use App\Services\InsightService;
 use App\Support\Status;
+use App\Support\Thresholds;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -45,7 +46,7 @@ class AppController extends Controller
         $ctx = $this->context($request);
 
         if (! $ctx['room']) {
-            return $this->noRoom($ctx, 'Monitoring Ruangan');
+            return $this->noRoom($ctx, 'Pantau Ruangan');
         }
 
         $room = $ctx['room'];
@@ -68,7 +69,7 @@ class AppController extends Controller
             'tempChart' => Status::chart($temperatures),
             'hasHumidity' => count($humidities) > 0,
             'humChart' => Status::chart($humidities),
-            'tempTrend' => Status::trend($temperatures, ($reading && $reading->temperature > 30) ? 'Stabil tinggi' : 'Stabil'),
+            'tempTrend' => Status::trend($temperatures, ($reading && $reading->temperature > Thresholds::get('suhu_max')) ? 'Stabil tinggi' : 'Stabil'),
             'humTrend' => Status::trend($humidities),
             'axis' => [$since->format('H.i'), $since->copy()->addHours(3)->format('H.i'), now()->format('H.i')],
             'details' => $this->details($reading, $fanOn, $lampOn),
@@ -144,7 +145,7 @@ class AppController extends Controller
         $this->authorizeDevice($request, $device);
 
         if (! $device->isOnline()) {
-            return response()->json(['message' => $device->name.' sedang offline.'], 422);
+            return response()->json(['message' => $device->name.' sedang offline. Periksa daya dan Wi-Fi perangkat, lalu coba lagi.'], 422);
         }
 
         $on = $request->has('on') ? $request->boolean('on') : ! $device->is_on;
@@ -164,7 +165,7 @@ class AppController extends Controller
         $data = $request->validate(['level' => ['required', 'integer', 'between:1,3']]);
 
         if (! $device->isOnline()) {
-            return response()->json(['message' => $device->name.' sedang offline.'], 422);
+            return response()->json(['message' => $device->name.' sedang offline. Periksa daya dan Wi-Fi perangkat, lalu coba lagi.'], 422);
         }
 
         if ($device->type !== 'fan' || ! $device->is_on) {
@@ -184,8 +185,8 @@ class AppController extends Controller
         abort_unless($ctx['room'], 404);
 
         if ($key === 'fan') {
-            $ctx['room']->update(['auto_fan_above' => 30]);
-            $message = 'Kipas akan menyala saat suhu melebihi 30°C.';
+            $ctx['room']->update(['auto_fan_above' => Thresholds::get('suhu_kipas_nyala')]);
+            $message = 'Kipas akan menyala saat suhu melebihi '.Thresholds::text('suhu_kipas_nyala').'°C.';
             $notice = 'Aturan otomatis berhasil dibuat dan sudah aktif.';
         } else {
             // Data dicek ulang di server: hanya perangkat yang memang layak dimatikan.
@@ -231,13 +232,12 @@ class AppController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'min:2', 'max:100'],
         ], [
-            'name.required' => 'Nama wajib diisi.',
             'name.min' => 'Nama harus berisi minimal 2 karakter.',
         ]);
 
         $request->user()->update(['name' => trim($data['name'])]);
 
-        return redirect()->route('app.profile')->with('status', 'Profil berhasil disimpan.');
+        return redirect()->route('app.profile')->with('status', 'Perubahan tersimpan.');
     }
 
     public function updateSetting(Request $request): JsonResponse
@@ -266,7 +266,7 @@ class AppController extends Controller
         $fresh = $reading && $reading->recorded_at->gte(now()->subMinutes(self::FRESH_MINUTES));
 
         // Titik di ikon lonceng: ada hal yang perlu diperhatikan.
-        $alert = $room && (! $fresh || $reading->temperature > 30);
+        $alert = $room && (! $fresh || $reading->temperature > Thresholds::get('suhu_max'));
 
         return [
             'user' => $user,
@@ -349,19 +349,19 @@ class AppController extends Controller
         if (! $r) {
             return [
                 'title' => 'Belum ada data sensor',
-                'description' => 'Sensor belum mengirim data. Pastikan perangkat sudah terhubung ke internet.',
+                'description' => 'Sensor belum mengirim data. Periksa daya dan Wi-Fi perangkat.',
             ];
         }
 
         $t = number_format($r->temperature, 1);
 
         if ($fan && $fan->is_on) {
-            return $r->temperature > 28
+            return $r->temperature > Thresholds::get('suhu_max')
                 ? ['title' => 'Kipas sedang mendinginkan ruangan', 'description' => "Suhu kini {$t}°C dan sedang dijaga menuju rentang nyaman."]
                 : ['title' => 'Suhu ruangan sudah nyaman', 'description' => "Suhu stabil di {$t}°C. Kipas dapat dimatikan bila sudah cukup nyaman."];
         }
 
-        return $r->temperature > 30
+        return $r->temperature > Thresholds::get('suhu_max')
             ? ['title' => 'Suhu ruangan agak panas', 'description' => "Suhu saat ini {$t}°C. Nyalakan kipas agar ruangan lebih nyaman."]
             : ['title' => 'Kondisi ruangan nyaman', 'description' => "Suhu saat ini {$t}°C dan masih berada dalam rentang aman."];
     }
@@ -376,7 +376,7 @@ class AppController extends Controller
 
         $rows = [[
             'label' => 'Suhu', 'value' => number_format($r->temperature, 1).'°C',
-            'range' => $fanOn ? 'Kipas aktif · pemantauan live' : 'Aman: 20–30°C',
+            'range' => $fanOn ? 'Kipas aktif · pemantauan langsung' : 'Aman: '.Thresholds::text('suhu_min').'–'.Thresholds::text('suhu_max').'°C',
             'state' => $temperature['label'], 'tone' => $temperature['tone'], 'icon' => $temperature['icon'],
         ]];
 
@@ -385,7 +385,7 @@ class AppController extends Controller
             $humidity = Status::humidity($r->humidity);
             $rows[] = [
                 'label' => 'Kelembapan', 'value' => $r->humidity.'%',
-                'range' => 'Aman: 40–70%',
+                'range' => 'Aman: '.Thresholds::get('lembap_min').'–'.Thresholds::get('lembap_max').'%',
                 'state' => $humidity['label'], 'tone' => $humidity['tone'], 'icon' => $humidity['icon'],
             ];
         }

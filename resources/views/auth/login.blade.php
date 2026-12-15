@@ -21,14 +21,14 @@
         </label>
 
         <label>
-            Password
-            <input type="password" name="password" placeholder="Masukkan password" autocomplete="current-password"
+            Kata sandi
+            <input type="password" name="password" placeholder="Masukkan kata sandi" autocomplete="current-password"
                    @error('password') aria-invalid="true" @enderror>
             @error('password') <span class="field-error">{{ $message }}</span> @enderror
         </label>
 
         @if (Route::has('password.request'))
-            <a class="forgot-link" href="{{ route('password.request') }}">Lupa password?</a>
+            <a class="forgot-link" href="{{ route('password.request') }}">Lupa kata sandi?</a>
         @endif
 
         @if (session('status'))
@@ -38,6 +38,6 @@
         <button class="login-button" type="submit">Masuk</button>
     </form>
 
-    <a class="register-link" href="{{ route('register') }}">Belum punya akun? <strong>Daftar dulu</strong></a>
+    <a class="register-link" href="{{ route('register') }}">Belum punya akun? <strong>Buat akun</strong></a>
 </div>
 @endsection

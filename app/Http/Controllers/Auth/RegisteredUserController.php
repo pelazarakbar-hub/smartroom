@@ -30,8 +30,6 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'min:8', 'max:100'],
-        ], [
-            'email.unique' => 'Email ini sudah terdaftar. Silakan masuk.',
         ]);
 
         // Peran selalu "user"; peran admin hanya bisa diberikan oleh admin.
@@ -49,6 +47,6 @@ class RegisteredUserController extends Controller
 
         return redirect()
             ->route('login')
-            ->with('status', 'Pendaftaran berhasil. Silakan masuk dengan email dan password yang baru didaftarkan.');
+            ->with('status', 'Pendaftaran berhasil. Silakan masuk dengan email dan kata sandi yang baru didaftarkan.');
     }
 }

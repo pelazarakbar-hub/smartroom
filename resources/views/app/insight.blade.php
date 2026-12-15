@@ -6,7 +6,7 @@
     $items = $analysis['insights'];
     $first = $items[0];
     $rest = array_slice($items, 1);
-    $priorityLabel = ['high' => 'Prioritas tinggi', 'medium' => 'Perlu perhatian', 'low' => 'Saran', 'ok' => 'Kondisi baik'];
+    $priorityLabel = ['high' => 'Prioritas tinggi', 'medium' => 'Prioritas sedang', 'low' => 'Saran', 'ok' => 'Kondisi baik'];
 @endphp
 
 @section('content')

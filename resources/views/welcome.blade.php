@@ -38,7 +38,7 @@
             </ul>
             <div class="menu-actions">
                 <a class="btn btn-ghost" href="{{ route('login') }}">Masuk</a>
-                <a class="btn btn-solid" href="{{ route('register') }}">Daftar</a>
+                <a class="btn btn-solid" href="{{ route('register') }}">Buat akun</a>
             </div>
         </nav>
     </div>
@@ -144,7 +144,7 @@
                             <ellipse cx="490" cy="222" rx="9" ry="22" transform="rotate(24 490 240)"/>
                         </g>
                     </svg>
-                    <span class="demo-badge"><i class="live-dot" aria-hidden="true"></i>Demo, coba sendiri</span>
+                    <span class="demo-badge"><i class="live-dot" aria-hidden="true"></i>Coba demo</span>
                 </div>
 
                 <div class="panel">
@@ -171,7 +171,7 @@
 
                     <p class="insight warn" data-insight role="status" aria-live="polite">
                         <x-icon name="spark" :size="18" />
-                        <span data-insight-text>Suhu 31.0°C, di atas batas nyaman 30°C. Nyalakan kipas.</span>
+                        <span data-insight-text>Suhu 31.0°C, di atas batas nyaman {{ \App\Support\Thresholds::text('suhu_max') }}°C. Nyalakan kipas.</span>
                     </p>
 
                     <div class="switches">
@@ -216,7 +216,7 @@
                 <article class="feature">
                     <div class="feature-text">
                         <h3>Kendalikan perangkat dari HP</h3>
-                        <p>Nyalakan atau matikan lampu dan kipas, lalu atur kecepatan kipas dari level 1 sampai 3. Perangkat yang offline ditandai jelas, sehingga kamu tahu kapan perintah tidak akan sampai.</p>
+                        <p>Nyalakan atau matikan lampu dan kipas, lalu atur kecepatan kipas dari level 1 sampai 3. Perangkat yang offline ditandai jelas, sehingga Anda tahu kapan perintah tidak akan sampai.</p>
                     </div>
                     <div class="feature-visual" aria-hidden="true">
                         <div class="segments"><span>Level 1</span><span class="on">Level 2</span><span>Level 3</span></div>
@@ -277,7 +277,7 @@
 <span class="c-k">X-Room-Key:</span> kunci-ruangan-anda
 
 {"temperature": 29.5, "humidity": 64}</pre>
-                <p class="how-note">Hanya suhu yang wajib dikirim. Belum punya alat? Mode simulasi membuat aplikasi tetap bisa dicoba sampai alatmu siap.</p>
+                <p class="how-note">Hanya suhu yang wajib dikirim. Belum punya alat? Mode simulasi membuat aplikasi tetap bisa dicoba sampai alat Anda siap.</p>
             </div>
         </div>
     </section>
@@ -322,7 +322,7 @@
         </svg>
         <div class="wrap closing-inner">
             <h2 id="penutup-judul">Mulai dari satu ruangan.</h2>
-            <p>Buat akun, lalu lihat kondisi ruanganmu dari HP.</p>
+            <p>Buat akun, lalu lihat kondisi ruangan Anda dari HP.</p>
             <div class="cta-row">
                 <a class="btn btn-light btn-lg" href="{{ route('register') }}">Buat akun</a>
                 <a class="btn btn-line-light btn-lg" href="{{ route('login') }}">Masuk</a>
@@ -340,7 +340,7 @@
         <p>Ruang cerdas, hidup lebih nyaman.</p>
         <nav aria-label="Tautan kaki">
             <a href="{{ route('login') }}">Masuk</a>
-            <a href="{{ route('register') }}">Daftar</a>
+            <a href="{{ route('register') }}">Buat akun</a>
         </nav>
         <small>&copy; {{ date('Y') }} SmartRoom</small>
     </div>

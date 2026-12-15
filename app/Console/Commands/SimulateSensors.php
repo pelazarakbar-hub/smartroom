@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Room;
 use App\Services\ReadingService;
+use App\Support\Thresholds;
 use Illuminate\Console\Command;
 
 class SimulateSensors extends Command
@@ -56,7 +57,7 @@ class SimulateSensors extends Command
 
         // Suhu bergerak pelan menuju target: turun saat kipas menyala, naik saat mati.
         $temperature = $last?->temperature ?? 31.0;
-        $target = ($fan && $fan->is_on) ? 29.3 - (($fan->level - 1) * 0.8) : 32.0;
+        $target = ($fan && $fan->is_on) ? Thresholds::get('suhu_max') - 0.7 - (($fan->level - 1) * 0.8) : 32.0;
         $difference = $target - $temperature;
         $temperature = abs($difference) < 0.1
             ? $target
