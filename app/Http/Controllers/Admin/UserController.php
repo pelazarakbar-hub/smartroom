@@ -27,7 +27,7 @@ class UserController extends Controller
 
         $user->update(['role' => $data['role']]);
 
-        return back()->with('status', "Peran {$user->name} diubah menjadi {$data['role']}.");
+        return back()->with('status', "Peran {$user->name} berhasil diubah menjadi ".($data['role'] === 'admin' ? 'Admin' : 'Pengguna').'.');
     }
 
     public function destroy(Request $request, User $user): RedirectResponse
@@ -38,6 +38,6 @@ class UserController extends Controller
 
         $user->delete();
 
-        return back()->with('status', "Akun {$user->name} dihapus.");
+        return back()->with('status', "Akun {$user->name} berhasil dihapus.");
     }
 }

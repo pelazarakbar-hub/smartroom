@@ -6,6 +6,10 @@
     var setOpen = function (open) {
       menu.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var label = open ? 'Tutup menu' : 'Buka menu';
+      toggle.setAttribute('aria-label', label);
+      var hidden = toggle.querySelector('[data-menu-label]');
+      if (hidden) { hidden.textContent = label; }
     };
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
@@ -48,7 +52,7 @@
       text.textContent = 'Suhu turun ke 27.6°C, sudah nyaman. Kipas bisa dimatikan kalau Anda keluar ruangan.';
     } else {
       box.className = 'insight warn';
-      text.textContent = 'Suhu 31.0°C, di atas batas nyaman 28°C. Nyalakan kipas.';
+      text.textContent = 'Suhu 31.0°C, di atas batas nyaman ' + (demo.getAttribute('data-suhu-max') || '28') + '°C. Nyalakan kipas.';
     }
   }
 

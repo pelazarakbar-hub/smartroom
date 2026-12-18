@@ -37,7 +37,7 @@
             <span class="status-marker {{ $fresh ? '' : 'off' }}"><x-icon :name="$fresh ? 'check' : 'warning'" :size="14" /></span>
             <div>
                 <p>Status sistem</p>
-                <h2>{{ $fresh ? 'Semua sensor aktif' : 'Sensor belum mengirim data. Periksa daya dan Wi-Fi.' }}</h2>
+                <h2>{{ $fresh ? 'Data terakhir diterima '.str_replace(' yang lalu', ' lalu', $reading->recorded_at->diffForHumans()) : 'Sensor belum mengirim data. Periksa daya dan Wi-Fi.' }}</h2>
             </div>
         </div>
         <div class="room-pill {{ $fresh ? '' : 'off' }}">{{ $fresh ? 'Langsung' : 'Offline' }}</div>

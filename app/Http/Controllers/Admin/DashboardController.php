@@ -21,7 +21,7 @@ class DashboardController extends Controller
                 'rooms' => $rooms->count(),
                 'devices' => Device::count(),
                 'online' => Device::online()->count(),
-                'active' => Device::where('is_on', true)->count(),
+                'active' => Device::online()->where('is_on', true)->count(),
             ],
             'rooms' => $rooms,
             'readings' => $rooms->mapWithKeys(fn (Room $room) => [$room->id => $room->latestReading()]),

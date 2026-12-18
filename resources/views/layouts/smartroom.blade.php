@@ -52,7 +52,7 @@
                 @php
                     // Kunci status bawaan Breeze diterjemahkan; teks lain ditampilkan apa adanya.
                     $statusText = [
-                        'profile-updated' => 'Perubahan tersimpan.',
+                        'profile-updated' => 'Akun berhasil disimpan.',
                         'password-updated' => 'Kata sandi berhasil diganti.',
                     ][session('status')] ?? session('status');
                 @endphp

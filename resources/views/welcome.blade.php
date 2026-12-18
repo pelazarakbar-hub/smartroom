@@ -25,8 +25,8 @@
             <span>Smart<b>Room</b></span>
         </a>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-            <span class="sr-only">Buka menu</span>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu" data-menu-toggle>
+            <span class="sr-only" data-menu-label>Buka menu</span>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
 
@@ -65,7 +65,7 @@
             </div>
 
             {{-- Demo: penampang ruangan yang bisa dicoba --}}
-            <section class="demo" aria-labelledby="demo-judul" data-demo>
+            <section class="demo" aria-labelledby="demo-judul" data-demo data-suhu-max="{{ \App\Support\Thresholds::text('suhu_max') }}">
                 <h2 id="demo-judul" class="sr-only">Coba kendalikan ruangan</h2>
 
                 <div class="stage">
@@ -206,9 +206,9 @@
                     </div>
                     <div class="feature-visual" aria-hidden="true">
                         <ul class="chips">
-                            <li><x-icon name="thermometer" :size="18" /><b>27.5°C</b><span>Nyaman</span></li>
+                            <li><x-icon name="thermometer" :size="18" /><b>27.5°C</b><span>Normal</span></li>
                             <li><x-icon name="droplet" :size="18" /><b>62%</b><span>Normal</span></li>
-                            <li><x-icon name="sun" :size="18" /><b>420 lx</b><span>Terang</span></li>
+                            <li><x-icon name="sun" :size="18" /><b>420 lx</b><span>Cukup</span></li>
                         </ul>
                     </div>
                 </article>

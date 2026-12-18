@@ -19,17 +19,27 @@
     }).then(function (response) {
       if (response.status === 401 || response.status === 419) {
         window.location.href = '/login';
-        return Promise.reject(new Error('Sesi berakhir'));
+        var expired = new Error('Sesi berakhir. Silakan masuk lagi.');
+        expired.fromServer = true;
+        return Promise.reject(expired);
       }
       return response.json().catch(function () { return {}; }).then(function (data) {
         if (!response.ok) {
           var error = new Error(data.message || 'Perintah belum terkirim. Coba lagi.');
           error.data = data;
+          error.fromServer = true;
           throw error;
         }
         return data;
       });
     });
+  }
+
+  // Pesan galat untuk pengguna: pesan buatan server dipakai apa adanya, selain itu
+  // (jaringan putus, "Failed to fetch", galat skrip) diganti pesan Indonesia yang jelas.
+  function errorMessage(error) {
+    if (error && error.fromServer && error.message) { return error.message; }
+    return 'Tidak ada koneksi internet. Periksa jaringan Anda, lalu coba lagi.';
   }
 
   var noticeTimer = null;
@@ -126,6 +136,19 @@
   });
 
   // ------------------------------------------------------------ konfirmasi hapus (admin)
+  // Pesan flash dari server: bisa ditutup, dan hilang sendiri setelah 4,5 detik.
+  each('.flash', function (flash) {
+    var hide = function () { if (flash.parentNode) { flash.parentNode.removeChild(flash); } };
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'notice-close';
+    close.setAttribute('aria-label', 'Tutup pemberitahuan');
+    close.textContent = '×';
+    close.addEventListener('click', hide);
+    flash.appendChild(close);
+    window.setTimeout(hide, 4500);
+  });
+
   each('form[data-confirm]', function (form) {
     form.addEventListener('submit', function (event) {
       if (!window.confirm(form.getAttribute('data-confirm'))) {
@@ -191,13 +214,17 @@
       });
     }).catch(function (error) {
       setBusy(false);
-      notice(error.message, 'error');
+      notice(errorMessage(error), 'error');
     });
   }
 
   if (devicePage) {
     each('[data-device-toggle]', function (button) {
       button.addEventListener('click', function () {
+        if (button.hasAttribute('data-offline')) {
+          notice((button.getAttribute('data-name') || 'Perangkat') + ' sedang offline. Periksa daya dan Wi-Fi perangkat, lalu coba lagi.', 'error');
+          return;
+        }
         toggleDevice(button, !button.classList.contains('is-on'));
       });
     });
@@ -224,7 +251,7 @@
           slider.value = currentLevel;
           if (levelLabel) { levelLabel.textContent = 'Level ' + currentLevel; }
           setBusy(false);
-          notice(error.message, 'error');
+          notice(errorMessage(error), 'error');
         });
       });
     }
@@ -251,7 +278,7 @@
       button.disabled = false;
       button.removeAttribute('aria-busy');
       button.innerHTML = original;
-      notice(error.message, 'error');
+      notice(errorMessage(error), 'error');
     });
   });
 
@@ -274,7 +301,7 @@
         button.disabled = false;
         button.removeAttribute('aria-busy');
         button.innerHTML = original;
-        notice(error.message, 'error');
+        notice(errorMessage(error), 'error');
       });
     });
   });
@@ -296,7 +323,7 @@
             other.setAttribute('aria-pressed', on ? 'true' : 'false');
           });
         }).catch(function (error) {
-          notice(error.message, 'error');
+          notice(errorMessage(error), 'error');
         });
       });
     });
@@ -320,7 +347,7 @@
           if (status) { status.textContent = 'Status: ' + (data.value ? 'Mode privasi aktif' : 'Penyimpanan standar'); }
         }
       }).catch(function (error) {
-        notice(error.message, 'error');
+        notice(errorMessage(error), 'error');
       }).then(function () {
         if (caption) { caption.textContent = normal; }
         each('[data-setting]', function (other) { other.disabled = false; });

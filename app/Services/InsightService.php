@@ -200,7 +200,7 @@ class InsightService
             'applied' => $applied,
             'action_label' => 'Terapkan Saran',
             'done_label' => 'Saran diterapkan',
-            'applied_text' => $applied ? "Kipas akan menyala saat suhu melebihi {$limit}°C." : null,
+            'applied_text' => $applied ? "Kipas akan menyala saat suhu {$limit}°C atau lebih." : null,
         ]);
     }
 

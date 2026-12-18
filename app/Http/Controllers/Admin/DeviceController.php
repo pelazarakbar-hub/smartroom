@@ -59,7 +59,7 @@ class DeviceController extends Controller
     {
         $device->delete();
 
-        return redirect()->route('admin.devices.index')->with('status', 'Perangkat dihapus.');
+        return redirect()->route('admin.devices.index')->with('status', 'Perangkat berhasil dihapus.');
     }
 
     private function validated(Request $request): array

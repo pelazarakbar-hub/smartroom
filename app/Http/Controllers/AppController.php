@@ -186,7 +186,7 @@ class AppController extends Controller
 
         if ($key === 'fan') {
             $ctx['room']->update(['auto_fan_above' => Thresholds::get('suhu_kipas_nyala')]);
-            $message = 'Kipas akan menyala saat suhu melebihi '.Thresholds::text('suhu_kipas_nyala').'°C.';
+            $message = 'Kipas akan menyala saat suhu '.Thresholds::text('suhu_kipas_nyala').'°C atau lebih.';
             $notice = 'Aturan otomatis berhasil dibuat dan sudah aktif.';
         } else {
             // Data dicek ulang di server: hanya perangkat yang memang layak dimatikan.
@@ -237,7 +237,7 @@ class AppController extends Controller
 
         $request->user()->update(['name' => trim($data['name'])]);
 
-        return redirect()->route('app.profile')->with('status', 'Perubahan tersimpan.');
+        return redirect()->route('app.profile')->with('status', 'Profil berhasil disimpan.');
     }
 
     public function updateSetting(Request $request): JsonResponse
@@ -376,7 +376,7 @@ class AppController extends Controller
 
         $rows = [[
             'label' => 'Suhu', 'value' => number_format($r->temperature, 1).'°C',
-            'range' => $fanOn ? 'Kipas aktif · pemantauan langsung' : 'Aman: '.Thresholds::text('suhu_min').'–'.Thresholds::text('suhu_max').'°C',
+            'range' => $fanOn ? 'Kipas aktif · pemantauan langsung' : 'Normal: '.Thresholds::text('suhu_min').'–'.Thresholds::text('suhu_max').'°C',
             'state' => $temperature['label'], 'tone' => $temperature['tone'], 'icon' => $temperature['icon'],
         ]];
 
@@ -385,7 +385,7 @@ class AppController extends Controller
             $humidity = Status::humidity($r->humidity);
             $rows[] = [
                 'label' => 'Kelembapan', 'value' => $r->humidity.'%',
-                'range' => 'Aman: '.Thresholds::get('lembap_min').'–'.Thresholds::get('lembap_max').'%',
+                'range' => 'Normal: '.Thresholds::get('lembap_min').'–'.Thresholds::get('lembap_max').'%',
                 'state' => $humidity['label'], 'tone' => $humidity['tone'], 'icon' => $humidity['icon'],
             ];
         }

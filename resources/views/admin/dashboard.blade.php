@@ -10,8 +10,8 @@
         <div class="stat-card card"><span>Pengguna</span><strong>{{ $stats['users'] }}</strong></div>
         <div class="stat-card card"><span>Ruangan</span><strong>{{ $stats['rooms'] }}</strong></div>
         <div class="stat-card card"><span>Perangkat</span><strong>{{ $stats['devices'] }}</strong></div>
-        <div class="stat-card card"><span>Perangkat online</span><strong>{{ $stats['online'] }}</strong></div>
-        <div class="stat-card card"><span>Perangkat aktif</span><strong>{{ $stats['active'] }}</strong></div>
+        <div class="stat-card card"><span>Perangkat online</span><strong>{{ $stats['online'] }}</strong><small>melapor dalam {{ \App\Models\Device::OFFLINE_AFTER_MINUTES }} menit terakhir</small></div>
+        <div class="stat-card card"><span>Perangkat aktif</span><strong>{{ $stats['active'] }}</strong><small>menyala dan online</small></div>
     </div>
 
     <div class="section-heading">

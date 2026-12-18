@@ -63,7 +63,7 @@
                                     data-type="{{ $device->type }}"
                                     data-name="{{ $device->name }}"
                                     data-url="{{ route('app.devices.toggle', $device) }}"
-                                    @disabled(! $device->isOnline())>
+                                    @if (! $device->isOnline()) data-offline @endif>
                                 <span></span>
                             </button>
                         </div>
