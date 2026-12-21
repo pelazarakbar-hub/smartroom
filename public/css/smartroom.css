@@ -87,7 +87,7 @@ h1, h2, h3, strong, .sensor-card > strong, .chart-title strong, .device-summary 
   margin: 0 -16px 20px; padding: 20px 16px; background: var(--primary-600); color: var(--white);
 }
 .brand-header > div:first-child, .page-header > div:first-child { min-width: 0; }
-.brand-header p, .page-header p { margin: 0 0 4px; color: rgb(255 255 255 / 0.86); font-size: 12px; line-height: 18px; }
+.brand-header p, .page-header p { margin: 0 0 4px; color: var(--white); font-size: 12px; line-height: 18px; }
 .brand-header h1, .page-header h1 {
   margin: 0; overflow: hidden; color: var(--white); font-size: 28px; line-height: 36px; letter-spacing: -.02em;
   text-overflow: ellipsis; white-space: nowrap;
@@ -168,7 +168,7 @@ h1, h2, h3, strong, .sensor-card > strong, .chart-title strong, .device-summary 
 .insight-banner-top { margin-bottom: 12px; }
 .insight-banner > div:last-child { min-width: 0; flex: 1; }
 .insight-banner span.label { display: flex; align-items: center; gap: 5px; color: var(--info-text); font-size: 12px; line-height: 18px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
-.insight-banner h3 { margin: 6px 0 4px; color: var(--secondary-900); font-size: 18px; line-height: 24px; }
+.insight-banner h2 { margin: 6px 0 4px; color: var(--secondary-900); font-size: 18px; line-height: 24px; }
 .insight-banner p { margin: 0; color: var(--neutral-700); font-size: 14px; line-height: 20px; }
 .insight-banner button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 9px; background: var(--primary-600); color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
 .insight-banner button:disabled { background: var(--neutral-500); cursor: wait; }

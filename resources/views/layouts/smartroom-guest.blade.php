@@ -13,7 +13,9 @@
     <link rel="stylesheet" href="{{ asset('css/smartroom.css') }}">
 </head>
 <body class="guest-body">
+<main id="utama">
 @yield('content')
+</main>
 <script src="{{ asset('js/smartroom.js') }}" defer></script>
 </body>
 </html>

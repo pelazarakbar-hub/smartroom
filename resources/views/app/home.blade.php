@@ -19,7 +19,7 @@
                     $insightAgo = $reading ? str_replace(' yang lalu', ' lalu', $reading->recorded_at->diffForHumans()) : 'Belum ada data';
                 @endphp
                 <x-icon name="info" :size="14" /> {{ $insightOld ? 'Insight terakhir' : 'AI Insight' }} · {{ $insightAgo }}</span>
-            <h3>{{ $banner['title'] }}</h3>
+            <h2>{{ $banner['title'] }}</h2>
             <p>{{ $banner['description'] }}</p>
             @if ($fan)
                 <button type="button"
