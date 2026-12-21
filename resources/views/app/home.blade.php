@@ -22,6 +22,7 @@
             <h2>{{ $banner['title'] }}</h2>
             <p>{{ $banner['description'] }}</p>
             @if ($fan)
+                <p class="fan-state"><x-icon :name="$fan->is_on ? 'check' : 'info'" :size="16" /> Kipas saat ini: <strong>{{ $fan->is_on ? 'Nyala' : 'Mati' }}</strong></p>
                 <button type="button"
                         data-fan-quick
                         data-url="{{ route('app.devices.toggle', $fan) }}"
@@ -53,6 +54,14 @@
                 <span class="status-chip {{ $sensor['tone'] }}"><x-icon :name="$sensor['status_icon']" :size="14" /> {{ $sensor['note'] }}</span>
             </article>
         @endforeach
+    </div>
+
+    <div class="settings-list card home-shortcut">
+        <a class="setting-row clickable" href="{{ route('app.activity') }}">
+            <div class="setting-icon"><x-icon name="clock" /></div>
+            <div class="setting-copy"><strong>Riwayat aktivitas</strong><span>Lihat kapan kipas dan perangkat lain terakhir dinyalakan</span></div>
+            <x-icon name="chevron" :size="18" />
+        </a>
     </div>
 </div>
 @endsection

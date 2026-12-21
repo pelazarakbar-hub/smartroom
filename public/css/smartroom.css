@@ -171,6 +171,10 @@ h1, h2, h3, strong, .sensor-card > strong, .chart-title strong, .device-summary 
 .insight-banner h2 { margin: 6px 0 4px; color: var(--secondary-900); font-size: 18px; line-height: 24px; }
 .insight-banner p { margin: 0; color: var(--neutral-700); font-size: 14px; line-height: 20px; }
 .insight-banner button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 9px; background: var(--primary-600); color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
+.insight-banner .fan-state { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--secondary-900); font-size: 14px; line-height: 20px; }
+.insight-banner .fan-state strong { font-weight: 600; }
+.insight-banner button[data-fan-quick] { width: 100%; min-height: 52px; margin-top: 8px; font-size: 16px; line-height: 24px; font-weight: 600; }
+.home-shortcut { margin-top: 12px; }
 .insight-banner button:disabled { background: var(--neutral-500); cursor: wait; }
 .insight-banner button:active { background: var(--primary-800); }
 .insight-icon, .sensor-icon, .device-icon, .setting-icon { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: var(--primary-50); color: var(--primary-800); }
@@ -281,17 +285,17 @@ h1, h2, h3, strong, .sensor-card > strong, .chart-title strong, .device-summary 
 .score-bar span.error { background: var(--error-text); }
 .compact-recommendation .primary-action { margin-top: 12px; }
 .compact-recommendation .compact-reason { color: var(--neutral-500); font-size: 13px; line-height: 18px; }
-.recommendation-card { padding: 16px; }
+.recommendation-card { padding: 16px; border-color: var(--primary-600); }
 .recommendation-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .number-box { display: grid; width: 40px; height: 40px; flex: 0 0 auto; place-items: center; border-radius: 10px; background: var(--primary-50); color: var(--secondary-900); font-size: 14px; line-height: 20px; font-weight: 500; }
-.recommendation-card h2 { margin: 14px 0 6px; color: var(--secondary-900); font-size: 22px; line-height: 28px; }
+.recommendation-card h2 { margin: 14px 0 6px; color: var(--secondary-900); font-size: 24px; line-height: 32px; }
 .recommendation-card > p { margin: 0; color: var(--neutral-700); font-size: 16px; line-height: 24px; }
 .explain-box { margin-top: 14px; padding: 12px; border-radius: 10px; background: var(--info-bg); }
 .explain-box strong, .explain-box span { display: block; }
 .explain-box strong { color: var(--info-text); font-size: 12px; line-height: 18px; text-transform: uppercase; letter-spacing: .04em; }
 .explain-box span { margin-top: 4px; color: var(--neutral-700); font-size: 14px; line-height: 20px; }
-.primary-action { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 11px 16px; border: 0; border-radius: 10px; background: var(--accent-400); color: var(--neutral-900); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
-.primary-action:hover, .primary-action:active { background: var(--accent-500); }
+.primary-action { display: inline-flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 11px 16px; border: 0; border-radius: 10px; background: var(--primary-600); color: var(--white); font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; }
+.primary-action:hover, .primary-action:active { background: var(--primary-800); }
 .primary-action:disabled { background: var(--success-bg); color: var(--success-text); cursor: default; }
 .feedback { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--neutral-200); }
 .feedback > span { color: var(--neutral-700); font-size: 12px; line-height: 18px; }
