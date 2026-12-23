@@ -168,7 +168,7 @@ h1, h2, h3, strong, .sensor-card > strong, .chart-title strong, .device-summary 
 .insight-banner-top { margin-bottom: 12px; }
 .insight-banner > div:last-child { min-width: 0; flex: 1; }
 .insight-banner span.label { display: flex; align-items: center; gap: 5px; color: var(--info-text); font-size: 12px; line-height: 18px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
-.insight-banner h2 { margin: 6px 0 4px; color: var(--secondary-900); font-size: 18px; line-height: 24px; }
+.insight-banner h2 { margin: 6px 0 4px; color: var(--secondary-900); font-size: 20px; line-height: 28px; }
 .insight-banner p { margin: 0; color: var(--neutral-700); font-size: 14px; line-height: 20px; }
 .insight-banner button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; padding: 10px 14px; border: 0; border-radius: 9px; background: var(--primary-600); color: var(--white); font-size: 14px; line-height: 20px; font-weight: 500; cursor: pointer; }
 .insight-banner .fan-state { display: flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--secondary-900); font-size: 14px; line-height: 20px; }

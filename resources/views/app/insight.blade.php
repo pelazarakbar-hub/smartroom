@@ -44,14 +44,7 @@
     <h2>{{ $first['title'] }}</h2>
     <p>{{ $first['description'] }}</p>
 
-    @if ($first['reason'])
-        <div class="explain-box">
-            <strong>Mengapa disarankan?</strong>
-            <span>{{ $first['reason'] }}</span>
-        </div>
-    @endif
-
-    @include('partials.insight-actions', ['item' => $first])
+    @include('partials.insight-actions', ['item' => $first, 'withReason' => true])
 </article>
 
 @if (count($rest) > 0)

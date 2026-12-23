@@ -1,10 +1,17 @@
-{{-- Tombol terapkan saran + umpan balik untuk satu rekomendasi. Variabel: $item --}}
+{{-- Tombol terapkan saran + umpan balik untuk satu rekomendasi. Variabel: $item; $withReason = tampilkan kotak alasan di bawah tombol. --}}
 @if ($item['actionable'])
     <button class="primary-action" type="button" data-apply-insight data-url="{{ route('app.insight.apply', $item['key']) }}"
             data-done-label="{{ $item['done_label'] }}" @disabled($item['applied'])>
         {{ $item['applied'] ? $item['done_label'] : $item['action_label'] }}
     </button>
     <p class="inline-success" role="status" data-applied-text @if (! $item['applied']) hidden @endif>{{ $item['applied_text'] }}</p>
+@endif
+
+@if (! empty($withReason) && $item['reason'])
+    <div class="explain-box">
+        <strong>Mengapa disarankan?</strong>
+        <span>{{ $item['reason'] }}</span>
+    </div>
 @endif
 
 <div class="feedback">
